@@ -115,11 +115,14 @@ _NOISE_LINE = re.compile(
 )
 # Хвосты вида "PR #16105 by @tiangolo." — номера сбивают эмбеддинг и не несут смысла
 _PR_REF = re.compile(
-    r"\s*(?:Initial |Original )?PR #\d+"
-    r"(?: by @[\w\[\]-]+(?: and @[\w\[\]-]+)*)?\.?"
+    r"\s*(?:Initial |Original )?PR \[?#\d+\]?(?:\([^)]*\))?"
+    r"(?: by (?:\[?@[\w-]+\]?(?:\([^)]*\))?(?:,\s*| and )?)+)?\.?"
 )
-# Эмодзи и стрелки в начале строки: ⬆ 🐛 ✨ ♻ и т. п.
-_LEADING_EMOJI = re.compile(r"^[\u2190-\u2BFF\U0001F000-\U0001FAFF\uFE0F\u200d]+\s*")
+_LEADING_EMOJI = re.compile(
+    r"^(\s*[*-]\s+)?[\u2190-\u2BFF\U0001F000-\U0001FAFF\uFE0F\u200d]+\s*"
+)
+_NOISE_SECTIONS = re.compile(
+    r"^### (?:Translations|Internal)\n.*?(?=^#{2,3} |\Z)", re.M | re.S)
 
 
 def _strip_release_noise(text: str) -> str:
@@ -128,7 +131,7 @@ def _strip_release_noise(text: str) -> str:
         if _NOISE_LINE.search(line) or line.strip() == "Translations":
             continue
         line = _PR_REF.sub("", line)
-        line = _LEADING_EMOJI.sub("", line)
+        line = _LEADING_EMOJI.sub(r"\1", line)
         lines.append(line)
     return "\n".join(lines)
 
@@ -153,7 +156,7 @@ def clean_text(text: str) -> str:
     )
 
     text = re.sub(r"^Источник:.*\n?", "", text, flags=re.MULTILINE | re.IGNORECASE)
-
+    text = _NOISE_SECTIONS.sub("", text)
     text = _strip_release_noise(text)
 
     text = re.sub(r"[ \t]+", " ", text)

@@ -50,7 +50,7 @@ class OllamaClient:
             "messages": messages,
             "stream": False,
             "think": False,
-            "options": {"temperature": temperature, "num_predict": 1024, "num_ctx": 4096},
+            "options": {"temperature": temperature, "num_predict": 1024, "num_ctx": 8192},
         }
         try:
             r = requests.post(f"{self.host}/api/chat", json=payload,

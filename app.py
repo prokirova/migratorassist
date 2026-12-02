@@ -46,8 +46,8 @@ if "history" not in st.session_state:
 orchestrator = get_orchestrator()
 
 # TODO (П6): замените заголовок и подсказку на свои
-st.title("Справочный ассистент")
-st.caption("Отвечает по загруженной базе знаний и ссылается на источники.")
+st.title("MigratorAssist")
+st.caption("Отвечает по release notes FastAPI, гайду миграции Pydantic v1→v2 и справочнику PyPI XML-RPC")
 
 # Готовая часть, не убирать: на офлайн-заглушке ответы выглядят осмысленно,
 # и без плашки это легко принять за работающую систему — в том числе на защите.
@@ -71,7 +71,7 @@ for role, content in st.session_state.history:
     with st.chat_message(role):
         st.markdown(content)
 
-if question := st.chat_input("Задайте вопрос по базе знаний"):
+if question := st.chat_input("Например: что сломается при переходе на FastAPI 0.100?"):
     st.session_state.history.append(("user", question))
     with st.chat_message("user"):
         st.markdown(question)
