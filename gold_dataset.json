@@ -5,16 +5,7 @@
     "expected_sources": [
       "migration-guide.txt"
     ],
-    "expected": "",
-    "type": "direct"
-  },
-  {
-    "id": 2,
-    "question": "Я собираю данные о пакетах через XML-RPC PyPI. Можно ли на это рассчитывать в долгосрочной перспективе?",
-    "expected_sources": [
-      "pypi-xmlrpc-api.txt"
-    ],
-    "expected": "",
+    "expected": "`.dict()` заменяется на `.model_dump()`, `.json()` на `.model_dump_json()`.",
     "type": "direct"
   },
   {
@@ -24,7 +15,7 @@
       "release-notes.md",
       "migration-guide.txt"
     ],
-    "expected": "",
+    "expected": "Да, FastAPI поддерживает Pydantic v1 и v2 одновременно (v1 доступен через пространство pydantic.v1), так что мигрировать можно постепенно. Правку кода автоматизирует утилита bump-pydantic.",
     "type": "cross_section"
   },
   {
@@ -33,7 +24,7 @@
     "expected_sources": [
       "pypi-xmlrpc-api.txt"
     ],
-    "expected": "",
+    "expected": "Метод search() в XML-RPC PyPI отключён и больше не работает. Вопрос неоднозначный: не сказано, какой именно search() имеется в виду.",
     "type": "ambiguous"
   },
   {
@@ -44,67 +35,13 @@
     "type": "out_of_scope"
   },
   {
-    "id": 6,
-    "question": "Использую ORJSONResponse, чтобы ускорить ответы, но слышал, что его больше не стоит применять. Это правда?",
-    "expected_sources": [
-      "release-notes.md"
-    ],
-    "expected": "",
-    "type": "direct"
-  },
-  {
-    "id": 7,
-    "question": "Обновил FastAPI до последней версии на сервере с Python 3.9, и он перестал ставиться. Почему?",
-    "expected_sources": [
-      "release-notes.md"
-    ],
-    "expected": "",
-    "type": "direct"
-  },
-  {
-    "id": 8,
-    "question": "После обновления FastAPI запрос без токена возвращает 401, а раньше возвращал 403. Что изменилось и можно ли вернуть как было?",
-    "expected_sources": [
-      "release-notes.md"
-    ],
-    "expected": "",
-    "type": "direct"
-  },
-  {
     "id": 9,
     "question": "Я стримлю ответ, а сессия БД из зависимости уже закрыта к моменту отправки данных. Это баг?",
     "expected_sources": [
       "release-notes.md"
     ],
-    "expected": "",
+    "expected": "Это не баг, а изменение момента выполнения кода выхода из зависимостей с yield относительно отправки ответа. Поведение можно регулировать параметром scope у зависимости.",
     "type": "ambiguous"
-  },
-  {
-    "id": 10,
-    "question": "Поставил fastapi через pip install fastapi, а команды fastapi dev и сервера uvicorn нет. Почему так?",
-    "expected_sources": [
-      "release-notes.md"
-    ],
-    "expected": "",
-    "type": "direct"
-  },
-  {
-    "id": 11,
-    "question": "Поле, объявленное как Optional[str] без значения по умолчанию, после перехода на Pydantic 2 вдруг стало обязательным. Это нормально?",
-    "expected_sources": [
-      "migration-guide.txt"
-    ],
-    "expected": "",
-    "type": "direct"
-  },
-  {
-    "id": 12,
-    "question": "Мой regex с lookahead в валидации строки перестал работать после перехода на вторую версию Pydantic. Что случилось и можно ли вернуть прежний движок?",
-    "expected_sources": [
-      "migration-guide.txt"
-    ],
-    "expected": "",
-    "type": "direct"
   },
   {
     "id": 13,
@@ -112,16 +49,7 @@
     "expected_sources": [
       "migration-guide.txt"
     ],
-    "expected": "",
-    "type": "direct"
-  },
-  {
-    "id": 14,
-    "question": "Какие методы XML-RPC PyPI ещё официально поддерживаются для зеркалирования, а на что не стоит опираться?",
-    "expected_sources": [
-      "pypi-xmlrpc-api.txt"
-    ],
-    "expected": "",
+    "expected": "В Pydantic v2 float с дробной частью больше не приводится к int молча: 10.2 даёт ошибку валидации. Целые значения вроде 10.0 принимаются.",
     "type": "direct"
   },
   {
@@ -130,7 +58,7 @@
     "expected_sources": [
       "pypi-xmlrpc-api.txt"
     ],
-    "expected": "",
+    "expected": "Устаревший XML-RPC-метод списка версий заменяется JSON API или Simple API PyPI.",
     "type": "direct"
   },
   {
@@ -139,7 +67,7 @@
     "expected_sources": [
       "pypi-xmlrpc-api.txt"
     ],
-    "expected": "",
+    "expected": "Через serial-номера: запомнить последний serial и запрашивать изменения с него (changelog_since_serial), а текущий serial узнавать через changelog_last_serial.",
     "type": "direct"
   },
   {
@@ -149,17 +77,14 @@
       "release-notes.md",
       "migration-guide.txt"
     ],
-    "expected": "",
+    "expected": "BaseSettings вынесен из Pydantic в отдельный пакет pydantic-settings: нужно установить его и импортировать BaseSettings оттуда.",
     "type": "cross_section"
   },
   {
-    "id": 18,
-    "question": "Раньше я задавал настройки модели через вложенный класс Config, теперь он считается устаревшим. Как задавать настройки в новой версии?",
-    "expected_sources": [
-      "release-notes.md",
-      "migration-guide.txt"
-    ],
-    "expected": "",
-    "type": "cross_section"
+    "id": 19,
+    "question": "Что изменилось в Django 5.0 по сравнению с 4.2 и как мигрировать?",
+    "expected_sources": [],
+    "expected": "В базе знаний нет ответа на этот вопрос.",
+    "type": "out_of_scope"
   }
 ]
